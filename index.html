@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-container"></div>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop muted>
+  <source src="neighborhood edit.mp3" type="audio/mp3">
+</audio>
+
+<nav>
+  <h2>For You ❤️</h2>
+  <ul>
+    <li><a href="photos.html">Photos</a></li>
+    <li><a href="videos.html">Videos</a></li>
+    <li><a href="letters.html">Love Letters</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Welcome My Love 💖</h1>
+  <p>This little world is created only for you.</p>
+  <a href="photos.html" class="btn">Start Exploring 💕</a>
+</section>
+
+<footer>
+  Made with endless love ❤️
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+  const music = document.getElementById("bgMusic");
+
+  // Smooth volume fade-in
+  function fadeInAudio(audio) {
+    let volume = 0;
+    audio.volume = 0;
+    audio.muted = false;
+
+    const fade = setInterval(() => {
+      if (volume < 1) {
+        volume += 0.05;
+        audio.volume = volume;
+      } else {
+        clearInterval(fade);
+      }
+    }, 200);
+  }
+
+  // First interaction unmute + fade
+  document.addEventListener("click", function () {
+    fadeInAudio(music);
+  }, { once: true });
+</script>
+
+</body>
+</html>

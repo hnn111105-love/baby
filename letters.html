@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Letters 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-container"></div>
+
+<audio id="bgMusic" loop>
+  <source src="die with smile edit.mp3" type="audio/mp3">
+</audio>
+
+<nav>
+  <h2>For You ❤️</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="photos.html">Photos</a></li>
+    <li><a href="videos.html">Videos</a></li>
+  </ul>
+</nav>
+
+<section class="content">
+  <h1>Letters For You 💌</h1>
+
+  <div class="envelope" onclick="openLetter(0)">💌 How We Met</div>
+  <div class="envelope" onclick="openLetter(1)">❤️ Why I Love You</div>
+  <div class="envelope" onclick="openLetter(2)">🌍 About you</div>
+  <div class="envelope" onclick="openLetter(3)">🌙 When I Miss You</div>
+
+  <div id="letterDisplay" class="letter-display"></div>
+</section>
+
+<footer>
+  I will always choose you 💖
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const music = document.getElementById("bgMusic");
+  document.body.addEventListener("click", () => {
+    music.play();
+  }, { once: true });
+</script>
+
+</body>
+</html>

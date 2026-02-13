@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Our Videos 🎥</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-container"></div>
+
+<audio id="bgMusic" loop>
+  <source src="ham tere pyaar main edit.mp3" type="audio/mp3">
+</audio>
+
+<nav>
+  <h2>For You ❤️</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="photos.html">Photos</a></li>
+    <li><a href="letters.html">Love Letters</a></li>
+  </ul>
+</nav>
+
+<section class="content">
+  <h1>Our Special Moments 🎥</h1>
+
+  <div class="video-grid">
+    <video controls src="vid1.mp4"></video>
+    <video controls src="vid2.mp4"></video>
+    <video controls src="vid3.mp4"></video>
+    <video controls src="vid4.mp4"></video>
+    <video controls src="vid5.mp4"></video>
+    <video controls src="vid6.mp4"></video>
+    <video controls src="vid7.mp4"></video>
+    <video controls src="vid8.mp4"></video>
+    <video controls src="vid9.mp4"></video>
+    <video controls src="vid10.mp4"></video>
+    <video controls src="vid11.mp4"></video>
+    <video controls src="vid12.mp4"></video>
+    <video controls src="vid13.mp4"></video>
+    <video controls src="vid14.mp4"></video>
+    <video controls src="vid15.mp4"></video>
+    <video controls src="vid16.mp4"></video>
+    <video controls src="vid17.mp4"></video>
+
+  </div>
+</section>
+
+<footer>
+  Reliving memories with you ❤️
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const music = document.getElementById("bgMusic");
+
+  document.body.addEventListener("click", () => {
+    music.play();
+  }, { once: true });
+
+  document.querySelectorAll("video").forEach(video => {
+    video.addEventListener("play", () => {
+      music.pause();
+    });
+  });
+</script>
+
+</body>
+</html>
