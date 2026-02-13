@@ -42,18 +42,38 @@ const letters = [
   "Whenever I miss you, I close my eyes and feel your presence. Distance means nothing when someone means everything. Also, jaan thank you for everything. I love you so much my baby. my cute little baby. my cute hunbun"
 ];
 
+
+// ✅ GLOBAL typing variable (THIS FIXES THE BUG)
+let typingInterval = null;
+
 function openLetter(index) {
   const display = document.getElementById("letterDisplay");
+  const buttons = document.querySelectorAll(".letter-btn");
+
+  // STOP previous typing
+  if (typingInterval) {
+    clearInterval(typingInterval);
+  }
+
+  // Clear text
   display.innerHTML = "";
+
+  // Disable buttons while typing (prevents spam clicking)
+  buttons.forEach(btn => btn.disabled = true);
+
   let text = letters[index];
   let i = 0;
 
-  let typing = setInterval(() => {
+  typingInterval = setInterval(() => {
     if (i < text.length) {
       display.innerHTML += text.charAt(i);
       i++;
     } else {
-      clearInterval(typing);
+      clearInterval(typingInterval);
+      typingInterval = null;
+
+      // Enable buttons again after typing finishes
+      buttons.forEach(btn => btn.disabled = false);
     }
   }, 35);
 }
